@@ -1,0 +1,6 @@
+from typing import Protocol
+
+
+class StoragePort(Protocol):
+    async def save_item(self, title: str, body: str) -> dict: ...
+    async def get_item(self, item_id: int) -> dict | None: ...
