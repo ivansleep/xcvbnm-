@@ -49,3 +49,18 @@ an ERROR log line. No traceback.
 
     cd storage && pytest
     cd api-gateway && pytest
+
+## CI/CD (GitFlic)
+
+Проект использует встроенный CI/CD GitFlic. Конфигурация находится в файле `gitflic-ci.yaml`.
+Пайплайн состоит из 3 стадий:
+1. **test**: ruff, mypy, pytest.
+2. **build**: сборка Docker-образов и пуш в GitFlic Container Registry.
+3. **deploy**: автоматический деплой на сервер по SSH.
+
+Для работы деплоя в настройках репозитория (CI/CD -> Переменные) должны быть заданы:
+- `REGISTRY_USER`
+- `REGISTRY_PASSWORD`
+- `SSH_PRIVATE_KEY`
+- `DEPLOY_HOST`
+- `DEPLOY_USER`
