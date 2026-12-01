@@ -7,6 +7,8 @@ class Settings(BaseSettings):
 
     app_port: int = 8001
     log_level: str = "INFO"
+    # Добавляем настройки БД (для healthcheck)
+    database_url: str = "postgresql://appuser:apppass@localhost:5432/appdb"
 
 
 settings = Settings()

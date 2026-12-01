@@ -23,3 +23,8 @@ _service = GatewayItemService(storage=_client)
 
 app.dependency_overrides[get_gateway_service] = lambda: _service
 app.include_router(router)
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
