@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 120
+# Игнорируем B008 (Depends в аргументах FastAPI) и BLE001 (ловля Exception)
+ignore = ["E501", "B008", "BLE001"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "BLE"]
+
+[tool.mypy]
+ignore_missing_imports = true
+python_version = "3.12"

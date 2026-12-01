@@ -3,7 +3,7 @@ import logging
 from contextlib import asynccontextmanager
 
 import asyncpg
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 
 from app.api.routes import get_item_service, router
 from app.config import settings
