@@ -1,0 +1,42 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: |
+        python -m venv .venv
+        source .venv/bin/activate
+        pip install ruff mypy pytest
+        pip install -r storage/requirements.txt
+        pip install -r api-gateway/requirements.txt
+
+    - name: Lint with ruff
+      run: |
+        source .venv/bin/activate
+        ruff check storage api-gateway
+
+    - name: Type check with mypy
+      run: |
+        source .venv/bin/activate
+        mypy storage api-gateway --ignore-missing-imports
+
+    - name: Run tests
+      run: |
+        source .venv/bin/activate
+        cd storage && pytest -q
+        cd ../api-gateway && pytest -q
+
+    - name: Build Docker images
+      run: docker compose build
