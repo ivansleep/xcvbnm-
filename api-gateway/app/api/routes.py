@@ -23,9 +23,9 @@ async def create_item(
     try:
         data = await service.create_item(title=payload.title, body=payload.body)
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except StorageUnavailable:
-        raise HTTPException(status_code=503, detail="storage service temporarily unavailable")
+        raise HTTPException(status_code=503, detail="storage service temporarily unavailable") from None
     logger.info("item created through gateway id=%s", data["id"])
     return ItemResponse(**data)
 
@@ -38,7 +38,7 @@ async def get_item(
     try:
         data = await service.get_item(item_id)
     except StorageUnavailable:
-        raise HTTPException(status_code=503, detail="storage service temporarily unavailable")
+        raise HTTPException(status_code=503, detail="storage service temporarily unavailable") from None
     if data is None:
         raise HTTPException(status_code=404, detail="item not found")
     return ItemResponse(**data)

@@ -1,4 +1,3 @@
-# Domain tests for storage: no network, no FastAPI.
 from unittest.mock import Mock
 
 import pytest
@@ -19,7 +18,6 @@ def test_create_item_with_empty_title_raises() -> None:
 def test_create_item_saves_to_repo() -> None:
     repo = Mock(spec=ItemRepository)
     repo.next_id.return_value = 7
-    # Указываем, что сохранение возвращает переданный объект
     repo.save.side_effect = lambda item: item
     
     service = ItemService(repo=repo)
